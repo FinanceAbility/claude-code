@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Assessment Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Self-Assessment Tool</h1>
+            <p class="subtitle">Evaluate your skills and get a personalized report</p>
+        </header>
+
+        <!-- Step 1: User Info -->
+        <section id="step-1" class="step active">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <h2>Your Information</h2>
+            </div>
+            <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="userEmail">Email (optional)</label>
+                <input type="email" id="userEmail" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="assessmentDate">Assessment Date</label>
+                <input type="date" id="assessmentDate">
+            </div>
+            <button class="btn btn-primary" onclick="nextStep(1)">Continue</button>
+        </section>
+
+        <!-- Step 2: Assessment Questions -->
+        <section id="step-2" class="step">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <h2>Skills Assessment</h2>
+            </div>
+            <p class="instructions">Rate yourself on each skill area using the scale provided. Be honest for accurate results.</p>
+
+            <div id="assessment-questions">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevStep(2)">Back</button>
+                <button class="btn btn-primary" onclick="nextStep(2)">Continue</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Additional Feedback -->
+        <section id="step-3" class="step">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <h2>Additional Reflection</h2>
+            </div>
+
+            <div class="form-group">
+                <label for="strengths">What do you consider your greatest strengths?</label>
+                <textarea id="strengths" rows="3" placeholder="Describe your key strengths..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="improvements">What areas would you like to improve?</label>
+                <textarea id="improvements" rows="3" placeholder="Describe areas for improvement..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="goals">What are your goals for the next 6 months?</label>
+                <textarea id="goals" rows="3" placeholder="Describe your goals..."></textarea>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevStep(3)">Back</button>
+                <button class="btn btn-primary" onclick="submitAssessment()">Generate Report</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Results -->
+        <section id="step-4" class="step">
+            <div class="step-header">
+                <span class="step-number">4</span>
+                <h2>Your Assessment Results</h2>
+            </div>
+
+            <div id="results-container">
+                <div class="overall-score">
+                    <div class="score-circle">
+                        <span id="overall-score-value">0</span>
+                        <span class="score-label">Overall Score</span>
+                    </div>
+                    <p id="overall-level" class="level-badge"></p>
+                </div>
+
+                <div class="category-scores" id="category-scores">
+                    <!-- Category scores will be inserted here -->
+                </div>
+
+                <div class="recommendations" id="recommendations">
+                    <!-- Recommendations will be inserted here -->
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="restartAssessment()">Start Over</button>
+                <button class="btn btn-success" onclick="downloadPDF()">Download PDF Report</button>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step completed" data-step="1">1</div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="2">2</div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="3">3</div>
+            <div class="progress-line"></div>
+            <div class="progress-step" data-step="4">4</div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Self-Assessment Tool &copy; 2024</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
